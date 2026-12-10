@@ -76,4 +76,253 @@ header{position:fixed;top:0;left:0;width:100%;background:rgba(8,11,17,.95);backd
 .form-group label{margin-bottom:.5rem;color:var(--text-muted);font-size:.9rem}
 .form-group input,.form-select,.form-group textarea{padding:.8rem 1rem;background:var(--bg-main);border:1px solid var(--border-glow);border-radius:8px;color:var(--text-main);font-size:1rem;outline:0;width:100%;min-width:0}
 .form-group textarea{resize:vertical;min-height:120px}.form-group input:focus,.form-select:focus,.form-group textarea:focus{border-color:var(--accent-cyan)}
-.phone-input-group{display:flex;gap:.5rem;min-width:0}.phone-code-select{width:110px;flex:0
+.phone-input-group{display:flex;gap:.5rem;min-width:0}.phone-code-select{width:110px;flex:0 0 110px}
+.form-status{margin-top:1rem;padding:.8rem;border-radius:8px;display:none}.form-status.success{display:block;background:rgba(37,211,102,.12);color:#7ff0a5}.form-status.error{display:block;background:rgba(255,70,70,.12);color:#ff9b9b}
+footer{text-align:center;padding:2rem 1rem;border-top:1px solid var(--border-glow);color:var(--text-muted);font-size:.9rem}
+@media(max-width:900px){
+  .nav-container{flex-direction:column;gap:8px;padding:.65rem 1rem}
+  .nav-links{width:100%;gap:1rem;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:.2rem 0 .4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+  .hero{padding-top:145px}
+}
+@media(max-width:768px){
+  .hero h1{font-size:1.8rem}
+  .features-grid,.pricing-grid,  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .form-group.full-width{grid-column:1/-1}
+    .logo img{height:42px}
+}
+@media(max-width:480px){
+  .nav-container{padding:.55rem .8rem}
+  .nav-links{gap:.85rem;font-size:.82rem}
+  .nav-links .btn-glow{padding:.35rem .9rem!important;font-size:.82rem!important}
+  .hero{padding:135px .9rem 40px}
+  .hero h1{font-size:clamp(1.5rem,7vw,1.8rem)}
+  .hero p{font-size:.98rem}
+  .hero-banner{border-radius:10px;margin-bottom:1.2rem}
+  .section-title{font-size:1.7rem;margin-bottom:2rem}
+  .trial-section,.features,.faq-section,.contact-section{padding-left:1rem;padding-right:1rem}
+  .trial-box{padding:2rem 1rem}
+  .trial-box h2{font-size:1.55rem}
+.pricing{padding-left:1rem;padding-right:1rem}
+  .feature-card{padding:1.5rem 1.1rem}
+  .price-card{padding:1.8rem 1rem}
+  .contact-container{padding:1.4rem 1rem}
+  .phone-code-select{width:95px;flex-basis:95px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+/* Mobile navigation and layout refinements */
+.nav-toggle{display:none;background:transparent;border:1px solid var(--border-glow);color:var(--text-main);border-radius:8px;width:42px;height:42px;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer}
+.nav-toggle:focus-visible,.nav-links a:focus-visible,.faq-question:focus-visible,.btn-glow:focus-visible{outline:2px solid var(--accent-cyan);outline-offset:3px}
+@media(max-width:900px){
+  .nav-container{position:relative;flex-direction:row;gap:0;padding:.65rem 1rem}
+  .nav-toggle{display:flex;flex:0 0 42px}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:rgba(8,11,17,.98);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border-glow);padding:.6rem 1rem 1rem;flex-direction:column;align-items:stretch;gap:.15rem;overflow:visible;white-space:normal}
+  .nav-container.menu-open .nav-links{display:flex}
+  .nav-links li{width:100%}
+  .nav-links a{display:block;padding:.7rem .5rem;white-space:normal}
+  .nav-links a.btn-glow{display:block;width:100%;text-align:center;margin-top:.35rem}
+  .hero{padding-top:100px}
+}
+@media(max-width:480px){
+  .nav-container{padding:.55rem .8rem}
+  .hero{padding:90px .9rem 40px}
+  .btn-glow{max-width:100%;white-space:normal}
+  .trial-box .btn-glow{width:100%}
+  .price-card .btn-glow{width:100%}
+  .form-group.full-width>.btn-glow{width:100%}
+}
+
+
+/* Extra mobile sizing for pricing plans, subscribe buttons and feedback */
+@media (max-width:768px){
+  .pricing{padding:44px 1rem}
+  .pricing-grid{
+    grid-template-columns:minmax(0,1fr);
+    width:100%;
+    max-width:460px;
+    gap:1rem;
+  }
+  .price-card{
+    width:100%;
+    max-width:460px;
+    margin:0 auto;
+    padding:1.45rem 1.15rem;
+    gap:1.1rem;
+  }
+  .price-card h3{font-size:1.15rem;line-height:1.35}
+  .price{font-size:2rem;margin:.7rem 0}
+  .price-features{margin-bottom:1.1rem}
+  .price-features li{font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
+  .price-card .btn-glow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    max-width:100%;
+    min-height:48px;
+    padding:.8rem 1rem;
+    font-size:.95rem;
+    line-height:1.25;
+    white-space:normal;
+  }
+      .review-card p{font-size:.93rem;line-height:1.55;overflow-wrap:anywhere}
+  .contact-container{width:100%;padding:1.25rem}
+  .form-group textarea{
+    width:100%;
+    min-height:135px;
+    padding:.85rem .9rem;
+    font-size:16px;
+    line-height:1.5;
+  }
+}
+@media (min-width:481px) and (max-width:768px){
+  .pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+  .price-card{padding:1.35rem .9rem}
+  .price-card .btn-glow{padding:.8rem .65rem}
+}
+@media (max-width:380px){
+  .pricing{padding-left:.75rem;padding-right:.75rem}
+  .price-card{padding:1.2rem .9rem}
+  .price-card .btn-glow{font-size:.9rem;padding:.8rem .65rem}
+    .contact-container{padding:1rem .85rem}
+}
+
+</style>
+</head>
+<body>
+<header>
+<nav class="nav-container" aria-label="Main Navigation">
+<div class="logo"><img src="assets/smarterproapp-logo.jpg" alt="Smarterproapp logo" width="150" height="52"><span></span></div>
+<button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation"><i class="fas fa-bars" aria-hidden="true"></i></button>
+<ul class="nav-links" id="site-navigation">
+<li><a href="#trial">24h Trial ($1)</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li>
+<li><a href="#contact" class="btn-glow" style="padding:.4rem 1.2rem;font-size:.85rem" aria-label="Contact Support"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section class="hero">
+<img src="assets/smarterproapp-banner.jpg" alt="Smarterproapp sports streaming banner" class="hero-banner" width="1425" height="513">
+<h1>Ultimate Entertainment, <span>Streamed Anywhere</span></h1>
+<p>Explore live channels, sports, movies and TV shows on your supported devices.</p>
+<a href="#pricing" class="btn-glow">Get Started Now</a>
+</section>
+<section class="trial-section" id="trial"><div class="trial-box">
+<h2>Test Our Service for <span>Only $1</span></h2>
+<p>Get a 24-hour trial account for just $1 to test channel quality, stability and speed on your own device before choosing a longer plan.</p>
+<a href="https://wa.me/2349068276419?text=Hello%20Smarterproapp%2C%20I%20would%20like%20to%20request%20the%2024-hour%20trial%20($1)" class="btn-glow" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Get 24-Hour Trial ($1)</a>
+</div></section>
+<section class="features" id="features"><h2 class="section-title">Why Choose Us</h2><div class="features-grid">
+<div class="feature-card"><i class="fas fa-tv" aria-hidden="true"></i><h3>Live Channels</h3><p>Explore live TV channels covering sports, news, entertainment and kids content.</p></div>
+<div class="feature-card"><i class="fas fa-film" aria-hidden="true"></i><h3>VOD Library</h3><p>Browse a library of movies and TV shows, subject to your selected service plan.</p></div>
+<div class="feature-card"><i class="fas fa-bolt" aria-hidden="true"></i><h3>Streaming Quality</h3><p>Enjoy a viewing experience that depends on your internet connection and device.</p></div>
+<div class="feature-card"><i class="fas fa-headset" aria-hidden="true"></i><h3>Customer Support</h3><p>Contact our support team for assistance with setup and supported devices.</p></div>
+</div></section>
+<section class="pricing" id="pricing"><h2 class="section-title">Select Your Plan</h2><div class="pricing-grid">
+<div class="price-card"><div><h3>1 Month Pass</h3><div class="price">$20</div><ul class="price-features"><li><i class="fas fa-check"></i> Available content</li><li><i class="fas fa-check"></i> Supported devices</li><li><i class="fas fa-check"></i> 1 Device Connection</li><li><i class="fas fa-check"></i> Customer Support</li></ul></div><a href="https://nestuge.com/smartermonth" class="btn-glow" target="_blank" rel="noopener noreferrer">Subscribe Now</a></div>
+<div class="price-card"><div><h3>3 Months Pass</h3><div class="price">$30</div><ul class="price-features"><li><i class="fas fa-check"></i> Available content</li><li><i class="fas fa-check"></i> Supported devices</li><li><i class="fas fa-check"></i> 1 Device Connection</li><li><i class="fas fa-check"></i> Customer Support</li></ul></div><a href="https://nestuge.com/premiumthreemonth" class="btn-glow" target="_blank" rel="noopener noreferrer">Subscribe Now</a></div>
+<div class="price-card popular"><div class="badge">BEST VALUE</div><div><h3>6 Months Pass</h3><div class="price">$40</div><ul class="price-features"><li><i class="fas fa-check"></i> Available content</li><li><i class="fas fa-check"></i> Supported devices</li><li><i class="fas fa-check"></i> 1 Device Connection</li><li><i class="fas fa-check"></i> Priority Support</li></ul></div><a href="https://nestuge.com/premium6months" class="btn-glow" target="_blank" rel="noopener noreferrer">Subscribe Now</a></div>
+<div class="price-card"><div><h3>12 Months Pass</h3><div class="price">$60</div><ul class="price-features"><li><i class="fas fa-check"></i> Available content</li><li><i class="fas fa-check"></i> Supported devices</li><li><i class="fas fa-check"></i> 1 Device Connection</li><li><i class="fas fa-check"></i> Customer Support</li></ul></div><a href="https://nestuge.com/premuimayear" class="btn-glow" target="_blank" rel="noopener noreferrer">Subscribe Now</a></div>
+</div></section>
+<section class="faq-section" id="faq"><h2 class="section-title">Frequently Asked Questions</h2><div class="faq-container">
+<div class="faq-item"><button class="faq-question" type="button">What devices are supported? <i class="fas fa-chevron-down"></i></button><div class="faq-answer"><p>Compatibility may include Smart TVs, Amazon Fire TV devices, Android devices, Apple devices, Windows, Mac and supported TV boxes. Please confirm your device before ordering.</p></div></div>
+<div class="faq-item"><button class="faq-question" type="button">How fast will I receive my activation details? <i class="fas fa-chevron-down"></i></button><div class="faq-answer"><p>After your request and payment are confirmed, support will contact you with the next steps.</p></div></div>
+<div class="faq-item"><button class="faq-question" type="button">What internet speed do I need? <i class="fas fa-chevron-down"></i></button><div class="faq-answer"><p>A stable broadband connection is recommended. The speed required depends on stream quality and the number of devices using your connection.</p></div></div>
+<div class="faq-item"><button class="faq-question" type="button">Can I use one subscription on multiple devices? <i class="fas fa-chevron-down"></i></button><div class="faq-answer"><p>Each listed standard plan is for one active device connection. Contact support to ask about other options.</p></div></div>
+</div></section>
+<section class="contact-section" id="contact"><h2 class="section-title">Contact Us</h2><div class="contact-container">
+<form id="contact-form" action="https://formspree.io/f/mqerldow" method="POST">
+<div class="form-grid">
+<div class="form-group"><label for="name">Name</label><input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required></div>
+<div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required></div>
+<div class="form-group"><label for="country">Country</label><select id="country" name="country" required class="form-select">
+<option value="" data-code="" selected disabled>Select your country</option>
+<option value="Nigeria" data-code="+234">🇳🇬 Nigeria</option><option value="United States" data-code="+1">🇺🇸 United States</option><option value="United Kingdom" data-code="+44">🇬🇧 United Kingdom</option><option value="Canada" data-code="+1">🇨🇦 Canada</option><option value="Australia" data-code="+61">🇦🇺 Australia</option><option value="Germany" data-code="+49">🇩🇪 Germany</option><option value="France" data-code="+33">🇫🇷 France</option><option value="Spain" data-code="+34">🇪🇸 Spain</option><option value="South Africa" data-code="+27">🇿🇦 South Africa</option><option value="Ghana" data-code="+233">🇬🇭 Ghana</option><option value="Other" data-code="">Other</option>
+</select></div>
+<div class="form-group"><label for="phone">WhatsApp Phone Number</label><div class="phone-input-group"><input type="text" id="phone-code" name="country_code" class="form-select phone-code-select" placeholder="+234" readonly aria-label="Country calling code"><input type="tel" id="phone" name="phone" placeholder="Your phone number" autocomplete="tel-national" required></div></div>
+<div class="form-group full-width"><label for="message">Message</label><textarea id="message" name="message" placeholder="How can we help you?" required></textarea></div>
+<div class="form-group full-width"><button id="submit-button" type="submit" class="btn-glow">Send Message</button><p id="form-status" class="form-status" role="status" aria-live="polite"></p></div>
+</div>
+<input type="hidden" name="_subject" value="New message from Smarterproapp website">
+</form></div></section>
+</main>
+<footer><p>&copy; 2026 Smarterproapp. All rights reserved.</p></footer>
+<script>
+document.querySelectorAll('.faq-question').forEach(button=>{button.addEventListener('click',()=>button.parentElement.classList.toggle('active'));});
+const navToggle=document.querySelector('.nav-toggle');
+const navContainer=document.querySelector('.nav-container');
+const navLinks=document.querySelectorAll('.nav-links a');
+navToggle.addEventListener('click',function(){
+  const isOpen=navContainer.classList.toggle('menu-open');
+  navToggle.setAttribute('aria-expanded',String(isOpen));
+  navToggle.innerHTML=isOpen
+    ? '<i class="fas fa-times" aria-hidden="true"></i>'
+    : '<i class="fas fa-bars" aria-hidden="true">';
+});
+navLinks.forEach(link=>{link.addEventListener('click',()=>{
+  navContainer.classList.remove('menu-open');
+  navToggle.setAttribute('aria-expanded','false');
+  navToggle.innerHTML='<i class="fas fa-bars" aria-hidden="true">';
+});});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    navContainer.classList.remove('menu-open');
+    navToggle.setAttribute('aria-expanded','false');
+    navToggle.innerHTML='<i class="fas fa-bars" aria-hidden="true">';
+  }
+});
+const countrySelect=document.getElementById('country');
+const phoneCodeInput=document.getElementById('phone-code');
+countrySelect.addEventListener('change',function(){phoneCodeInput.value=this.options[this.selectedIndex].dataset.code||'';});
+
+const contactForm=document.getElementById('contact-form');
+const statusBox=document.getElementById('form-status');
+const submitButton=document.getElementById('submit-button');
+contactForm.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(!contactForm.reportValidity()) return;
+  statusBox.className='form-status';
+  statusBox.textContent='';
+  submitButton.disabled=true;
+  submitButton.textContent='Sending...';
+  const formData=new FormData(contactForm);
+  formData.set('phone',((phoneCodeInput.value||'')+' '+document.getElementById('phone').value).trim());
+  try{
+    const response=await fetch(contactForm.action,{method:'POST',body:formData,headers:{'Accept':'application/json'}});
+    if(response.ok){
+      statusBox.textContent='Thank you! Your message has been sent successfully. We will get back to you soon.';
+      statusBox.className='form-status success';
+      contactForm.reset();
+      phoneCodeInput.value='';
+    }else{
+      let result={};try{result=await response.json();}catch(e){}
+      throw new Error(result.errors?.map(error=>error.message).join(', ')||'The form could not be submitted. Please try again.');
+    }
+  }catch(error){
+    statusBox.textContent=error.message||'Unable to send your message right now. Please try again later.';
+    statusBox.className='form-status error';
+  }finally{
+    submitButton.disabled=false;
+    submitButton.textContent='Send Message';
+  }
+});
+</script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6af833d2e229c13c41056006/1k8eg5u7a';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>
